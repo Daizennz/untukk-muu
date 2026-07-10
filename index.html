@@ -15,11 +15,14 @@
             background-color: #ffe6e6;
             margin: 0;
             text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
         }
         h1 {
             color: #d63031;
-            font-size: 2.5rem;
+            font-size: 2rem;
             margin-bottom: 30px;
+            line-height: 1.4;
         }
         .buttons {
             display: flex;
@@ -48,12 +51,15 @@
         }
         .success-message {
             display: none;
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: #d63031;
             font-weight: bold;
+            line-height: 1.4;
         }
         img {
-            width: 150px;
+            max-width: 180px;
+            width: 100%;
+            height: auto;
             margin-bottom: 20px;
         }
     </style>
@@ -61,9 +67,9 @@
 <body>
 
     <div id="quiz-container">
-        <!-- Gambar GIF comel (Boleh tukar URL kalau nak) -->
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3BwcmM2bXN6ZXF0N3BwYW96bG9vZXp3b3V6ZXp3b3V6ZXp3byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c7pGoMfeE9K999pP75/giphy.gif" alt="Cute Cat">
-        <h1>Awak suka saya tak? Kiranya... kita "together" lah ni? 🥺👉👈</h1>
+        <!-- Gambar GIF comel halaman depan -->
+        <img src="https://media.tenor.com/z69_X86gV2AAAAAi/peach-goma.gif" alt="Cute Cat">
+        <h1>Awak suka saya tak?🥺👉👈</h1>
         
         <div class="buttons">
             <button id="yesBtn" onclick="selectYes()">Mestilah YES! ❤️</button>
@@ -72,17 +78,17 @@
     </div>
 
     <div id="success-container" class="success-message">
-        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3BwcmM2bXN6ZXF0N3BwYW96bG9vZXp3b3V6ZXp3b3V6ZXp3byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiBtOh/giphy.gif" alt="Happy Cat">
-        <br>
-        YAYYY! I KNEW IT! See you date nanti! 🥳💖✨
+        <!-- Gambar GIF comel selepas tekan YES -->
+        <img src="https://media.tenor.com/0i9gU0m2968AAAAi/bubu-bubu-dudu.gif" alt="Happy Dance">
+        <br><br>
+        YAYYY! I KNEW IT! <br> love youuu🥳💖✨
     </div>
 
     <script>
-        let yesSize = 1.2; // Saiz asal butang Yes (em)
+        let yesSize = 1.2; 
         let paddingPadding = 15;
 
         function growYes() {
-            // Setiap kali tekan No, butang Yes makin besar
             yesSize += 0.4;
             paddingPadding += 10;
             
@@ -90,14 +96,12 @@
             yesBtn.style.fontSize = yesSize + 'rem';
             yesBtn.style.padding = paddingPadding + 'px ' + (paddingPadding * 2) + 'px';
             
-            // Tukar ayat butang No biar dia rasa bersalah haha
             const noTexts = ["Eh silap tekan ke?", "Biar betik?", "Cuba fikir balik...", "Mana boleh No!", "Tekan YES cepat! 😂"];
             const randomText = noTexts[Math.floor(Math.random() * noTexts.length)];
             document.getElementById('noBtn').innerText = randomText;
         }
 
         function selectYes() {
-            // Bila tekan Yes, sorok kuiz dan tunjuk mesej berjaya
             document.getElementById('quiz-container').style.display = 'none';
             document.getElementById('success-container').style.display = 'block';
         }
